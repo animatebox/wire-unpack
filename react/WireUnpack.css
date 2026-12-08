@@ -1,0 +1,59 @@
+/**
+ * AnimateBox.dev — Wire Unpack
+ * https://animatebox.dev
+ */
+
+.ab-wire-unpack {
+  --ab-wu-color: #f3f1ec;
+  --ab-wu-font: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --ab-wu-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  --ab-wu-leading: 1.55;
+  --ab-wu-weight: 500;
+  --ab-wu-tracking: 0.01em;
+
+  position: relative;
+  margin: 0;
+  color: var(--ab-wu-color);
+  font-family: var(--ab-wu-font);
+  font-size: var(--ab-wu-size);
+  font-weight: var(--ab-wu-weight);
+  letter-spacing: var(--ab-wu-tracking);
+  line-height: var(--ab-wu-leading);
+  cursor: pointer;
+}
+
+.ab-wire-unpack [data-line] {
+  position: relative;
+  display: block;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.ab-wire-unpack [data-line] + [data-line] {
+  margin-top: 0.12em;
+}
+
+.ab-wire-unpack .ab-wire-unpack__char {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+/* Packed wire: hide function words + trailing punctuation so spaces collapse */
+.ab-wire-unpack .is-packed .ab-wire-unpack__word--small,
+.ab-wire-unpack .is-packed .ab-wire-unpack__char--punctuation {
+  display: none !important;
+}
+
+.ab-wire-unpack__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
